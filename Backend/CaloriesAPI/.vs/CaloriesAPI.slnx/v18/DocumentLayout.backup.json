@@ -1,0 +1,258 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\service\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:service\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\exceptions\\exceptionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:exceptions\\exceptionhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\dao\\userdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:dao\\userdao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\controller\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:controller\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\exceptions\\appexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:exceptions\\appexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\.env||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:.env||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\model\\dto\\loginreq.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:model\\dto\\loginreq.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\caloriesapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:caloriesapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\model\\dto\\authresp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:model\\dto\\authresp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\model\\dto\\registerreq.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:model\\dto\\registerreq.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|c:\\users\\stefan\\desktop\\calorii app\\backend\\caloriesapi\\model\\entity\\food.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EAD75166-E34C-77FC-F77C-45BBF0BB13E5}|CaloriesAPI.csproj|solutionrelative:model\\entity\\food.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Controller\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controller\\AuthController.cs",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Controller\\AuthController.cs",
+              "RelativeToolTip": "Controller\\AuthController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T16:30:36.237Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": ".env",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\.env",
+              "RelativeDocumentMoniker": ".env",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\.env",
+              "RelativeToolTip": ".env",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-03-06T16:29:42.797Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserDAO.cs",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\DAO\\UserDAO.cs",
+              "RelativeDocumentMoniker": "DAO\\UserDAO.cs",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\DAO\\UserDAO.cs",
+              "RelativeToolTip": "DAO\\UserDAO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T16:26:25.059Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CaloriesAPI",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\CaloriesAPI.csproj",
+              "RelativeDocumentMoniker": "CaloriesAPI.csproj",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\CaloriesAPI.csproj",
+              "RelativeToolTip": "CaloriesAPI.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-06T16:25:52.908Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AppException.cs",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Exceptions\\AppException.cs",
+              "RelativeDocumentMoniker": "Exceptions\\AppException.cs",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Exceptions\\AppException.cs",
+              "RelativeToolTip": "Exceptions\\AppException.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T16:08:43.55Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ExceptionHandler.cs",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Exceptions\\ExceptionHandler.cs",
+              "RelativeDocumentMoniker": "Exceptions\\ExceptionHandler.cs",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Exceptions\\ExceptionHandler.cs",
+              "RelativeToolTip": "Exceptions\\ExceptionHandler.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAQwC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T16:07:50.843Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Service\\AuthService.cs",
+              "RelativeDocumentMoniker": "Service\\AuthService.cs",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Service\\AuthService.cs",
+              "RelativeToolTip": "Service\\AuthService.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAQwFMAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T16:03:17.417Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AuthResp.cs",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Model\\DTO\\AuthResp.cs",
+              "RelativeDocumentMoniker": "Model\\DTO\\AuthResp.cs",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Model\\DTO\\AuthResp.cs",
+              "RelativeToolTip": "Model\\DTO\\AuthResp.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T16:02:58.23Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "LoginReq.cs",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Model\\DTO\\LoginReq.cs",
+              "RelativeDocumentMoniker": "Model\\DTO\\LoginReq.cs",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Model\\DTO\\LoginReq.cs",
+              "RelativeToolTip": "Model\\DTO\\LoginReq.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T16:02:39.825Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RegisterReq.cs",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Model\\DTO\\RegisterReq.cs",
+              "RelativeDocumentMoniker": "Model\\DTO\\RegisterReq.cs",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Model\\DTO\\RegisterReq.cs",
+              "RelativeToolTip": "Model\\DTO\\RegisterReq.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T16:02:19.69Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAgwCwAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T15:50:26.81Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Food.cs",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Model\\Entity\\Food.cs",
+              "RelativeDocumentMoniker": "Model\\Entity\\Food.cs",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Model\\Entity\\Food.cs",
+              "RelativeToolTip": "Model\\Entity\\Food.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T15:50:36.272Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-06T15:56:17.519Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\STEFAN\\Desktop\\Calorii App\\Backend\\CaloriesAPI\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-06T15:58:22.99Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
