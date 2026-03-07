@@ -1,0 +1,84 @@
+﻿using CaloriesAPI.Data;
+using CaloriesAPI.Exceptions;
+using CaloriesAPI.Model.DTO.Request;
+using CaloriesAPI.Model.Entity;
+using Microsoft.EntityFrameworkCore;
+
+namespace CaloriesAPI.DAO
+{
+    public class MealDAO
+    {
+        private readonly AppDbContext _context;
+
+        public MealDAO(AppDbContext context)
+        {
+            _context = context;
+        }
+
+
+        public async Task<Meal> CreateMealForUsername(string username, List<CreateMealReq> items)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
+
+            var requestedFoodIds = items.Select(i => i.FoodId).Distinct().ToList();
+            var foods = await _context.Foods
+                .Where(f => f.UserId == user.Id && requestedFoodIds.Contains(f.Id))
+                .ToListAsync();
+
+            if (foods.Count != requestedFoodIds.Count)
+                throw new AppException("Unul sau mai multe alimente nu exista pentru utilizator", 400);
+
+            var meal = new Meal
+            {
+                UserId = user.Id,
+                Name = $"Meal at {DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}",
+                CreatedAt = DateTime.UtcNow
+            };
+
+            _context.Meals.Add(meal);
+            await _context.SaveChangesAsync();
+
+            var mealItems = items.Select(i => new MealItem
+            {
+                MealId = meal.Id,
+                FoodId = i.FoodId,
+                QuantityGrams = i.Qnty
+            }).ToList();
+
+            _context.MealItems.AddRange(mealItems);
+            await _context.SaveChangesAsync();
+
+            return await _context.Meals
+                .Include(m => m.MealItems)
+                .ThenInclude(mi => mi.Food)
+                .FirstAsync(m => m.Id == meal.Id);
+        }
+
+        public async Task<List<Meal>> GetMealsForUsername(string username, DateTime? startDate, DateTime? endDate)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
+            if (user == null)
+                throw new AppException("Utilizator inexistent", 404);
+
+            var query = _context.Meals
+                .Where(m => m.UserId == user.Id)
+                .Include(m => m.MealItems)
+                .ThenInclude(mi => mi.Food)
+                .AsQueryable();
+
+            if (startDate.HasValue && endDate.HasValue)
+            {
+                query = query.Where(m => m.CreatedAt >= startDate.Value && m.CreatedAt < endDate.Value);
+            }
+
+            return await query
+                .OrderByDescending(m => m.CreatedAt)
+                .ToListAsync();
+        }
+
+    }
+
+
+
+}
+

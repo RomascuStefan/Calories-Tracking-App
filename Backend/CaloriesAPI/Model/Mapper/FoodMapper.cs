@@ -9,6 +9,7 @@ namespace CaloriesAPI.Model.Mapper
         {
             FoodDTO foodDTO = new FoodDTO();
 
+            foodDTO.Id = food.Id;
             foodDTO.Carbs = food.Carbs;
             foodDTO.Calories = food.Calories;
             foodDTO.Name = food.Name;

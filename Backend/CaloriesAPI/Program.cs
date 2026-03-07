@@ -33,6 +33,8 @@ builder.Services.AddScoped<UserDAO>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<FoodDAO>();
 builder.Services.AddScoped<FoodService>();
+builder.Services.AddScoped<MealDAO>();
+builder.Services.AddScoped<MealService>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
