@@ -31,6 +31,8 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connect
 
 builder.Services.AddScoped<UserDAO>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<FoodDAO>();
+builder.Services.AddScoped<FoodService>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
@@ -53,6 +55,7 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionHandler>();
+app.UseMiddleware<JwtValidationMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
