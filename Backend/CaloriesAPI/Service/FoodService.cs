@@ -38,6 +38,46 @@ namespace CaloriesAPI.Service
             var addedFood = await _foodDAO.AddFoodForUsername(username, request);
             return FoodMapper.ToDTO(addedFood);
         }
+
+        public async Task<FoodDTO> PatchFoodForUsername(string username, int foodId, PatchFoodReq request)
+        {
+            var hasAnyField = request.Name != null
+                              || request.Calories.HasValue
+                              || request.Protein.HasValue
+                              || request.Fat.HasValue
+                              || request.Carbs.HasValue;
+
+            if (!hasAnyField)
+                throw new AppException("Body-ul nu poate sa fie gol", 400);
+
+            if (request.Name != null)
+            {
+                request.Name = request.Name.Trim();
+                if (string.IsNullOrWhiteSpace(request.Name))
+                    throw new AppException("Numele alimentului nu poate sa lipseasca", 400);
+            }
+
+            if (request.Calories.HasValue && request.Calories.Value < 0)
+                throw new AppException("Calories nu poate fi negativ", 400);
+
+            if (request.Protein.HasValue && request.Protein.Value < 0)
+                throw new AppException("Protein nu poate fi negativ", 400);
+
+            if (request.Fat.HasValue && request.Fat.Value < 0)
+                throw new AppException("Fat nu poate fi negativ", 400);
+
+            if (request.Carbs.HasValue && request.Carbs.Value < 0)
+                throw new AppException("Carbs nu poate fi negativ", 400);
+
+            var updatedFood = await _foodDAO.PatchFoodForUsername(username, foodId, request);
+            return FoodMapper.ToDTO(updatedFood);
+        }
+
+        public async Task DeleteFoodForUsername(string username, int foodId)
+        {
+            await _foodDAO.DeleteFoodForUsername(username, foodId);
+        }
+
     }
 
 
