@@ -4,6 +4,9 @@ obj/
 .vs/
 *.user
 *.suo
+*.sln
+*.slnx
+*.log
 
 .idea/
 .vscode/
