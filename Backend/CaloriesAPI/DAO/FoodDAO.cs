@@ -109,7 +109,7 @@ namespace CaloriesAPI.DAO
             }
             catch (DbUpdateException)
             {
-                throw new AppException("Alimentul nu poate fi sters deoarece este folosit in meal-uri", 400);
+                throw new AppException("Alimentul nu poate fi sters deoarece este folosit in meal-uri", 409);
             }
         }
 
