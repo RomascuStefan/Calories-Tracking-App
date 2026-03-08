@@ -56,6 +56,15 @@ namespace CaloriesAPI.Controller
             return NoContent();
         }
 
+        [HttpGet("summary")]
+        public async Task<IActionResult> GetSummary([FromQuery] string? from, [FromQuery] string? to)
+        {
+            var username = GetAuthenticatedUsername();
+
+            var summary = await _mealService.GetSummary(username, from, to);
+            return Ok(summary);
+        }
+
 
 
         private string GetAuthenticatedUsername()

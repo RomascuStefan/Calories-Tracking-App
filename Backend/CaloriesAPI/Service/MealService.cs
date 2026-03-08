@@ -2,6 +2,7 @@
 using CaloriesAPI.Exceptions;
 using CaloriesAPI.Model.DTO;
 using CaloriesAPI.Model.DTO.Request;
+using CaloriesAPI.Model.DTO.Response;
 using CaloriesAPI.Model.Mapper;
 using System.Globalization;
 
@@ -84,8 +85,62 @@ namespace CaloriesAPI.Service
             await _mealDAO.DeleteMealForUsername(username, mealId);
         }
 
+        public async Task<List<SummaryResp>> GetSummary(string username, string? from, string? to)
+        {
+            if (!string.IsNullOrWhiteSpace(from))
+            {
+                var normalizedFrom = from.Trim().Trim('"');
+
+                var parsedFromOk = DateTime.TryParseExact(
+                    normalizedFrom,
+                    "dd.MM.yyyy",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out var parsedFrom
+                );
+
+                if (!parsedFromOk)
+                    throw new AppException("Parametrul from trebuie sa fie in formatul DD.MM.YYYY", 400);
+
+                DateTime parsedTo;
+
+                if (string.IsNullOrWhiteSpace(to))
+                {
+                    parsedTo = DateTime.UtcNow.Date;
+                }
+                else
+                {
+                    var normalizedTo = to.Trim().Trim('"');
+
+                    var parsedToOk = DateTime.TryParseExact(
+                        normalizedTo,
+                        "dd.MM.yyyy",
+                        CultureInfo.InvariantCulture,
+                        DateTimeStyles.None,
+                        out parsedTo
+                    );
+
+                    if (!parsedToOk)
+                        throw new AppException("Parametrul to trebuie sa fie in formatul DD.MM.YYYY", 400);
+                }
+
+                var startDate = DateOnly.FromDateTime(parsedFrom.Date);
+                var stopDate = DateOnly.FromDateTime(parsedTo.Date);
+
+                if (startDate > stopDate || stopDate > DateOnly.FromDateTime(DateTime.UtcNow))
+                    throw new AppException("Interval invalid", 400);
+
+                return await _mealDAO.GetSummaryForInterval(username, startDate, stopDate);
+            }
+
+            var todaySummary = await _mealDAO.GetSummaryForToday(username);
+            return new List<SummaryResp> { todaySummary };
+        }
 
 
     }
 
+
 }
+
+
