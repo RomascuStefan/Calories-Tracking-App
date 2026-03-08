@@ -37,7 +37,8 @@ namespace CaloriesAPI.DAO
                 Calories = request.Calories,
                 Protein = request.Protein,
                 Fat = request.Fat,
-                Carbs = request.Carbs
+                Carbs = request.Carbs,
+                IsFavourite = false
             };
 
             _context.Foods.Add(food);
@@ -111,6 +112,22 @@ namespace CaloriesAPI.DAO
             {
                 throw new AppException("Alimentul nu poate fi sters deoarece este folosit in meal-uri", 409);
             }
+        }
+
+        public async Task<Food> SetFoodFavouriteForUsername(string username, int foodId)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
+            if (user == null)
+                throw new AppException("Utilizator inexistent", 404);
+
+            var food = await _context.Foods.FirstOrDefaultAsync(f => f.Id == foodId && f.UserId == user.Id);
+            if (food == null)
+                throw new AppException("Aliment inexistent", 404);
+
+            food.IsFavourite = !food.IsFavourite;
+            await _context.SaveChangesAsync();
+
+            return food;
         }
 
 

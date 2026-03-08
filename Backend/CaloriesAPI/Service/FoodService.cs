@@ -78,6 +78,13 @@ namespace CaloriesAPI.Service
             await _foodDAO.DeleteFoodForUsername(username, foodId);
         }
 
+        public async Task<FoodDTO> SetFoodFavouriteForUsername(string username, int foodId)
+        {
+            var updatedFood = await _foodDAO.SetFoodFavouriteForUsername(username, foodId);
+            return FoodMapper.ToDTO(updatedFood);
+        }
+
+
     }
 
 

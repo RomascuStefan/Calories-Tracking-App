@@ -54,7 +54,16 @@ namespace CaloriesAPI.Controller
             return NoContent();
         }
 
-        
+        [HttpPatch("{foodId:int}/favourite")]
+        public async Task<IActionResult> SetFoodFavouriteForLoggedUser(int foodId)
+        {
+            var username = GetAuthenticatedUsername();
+
+            var result = await _foodService.SetFoodFavouriteForUsername(username, foodId);
+            return Ok(result);
+        }
+
+
         private string GetAuthenticatedUsername()
         {
             var username = User.Identity?.Name;

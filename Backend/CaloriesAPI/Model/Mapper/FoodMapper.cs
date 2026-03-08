@@ -15,6 +15,7 @@ namespace CaloriesAPI.Model.Mapper
             foodDTO.Name = food.Name;
             foodDTO.Protein = food.Protein;
             foodDTO.Fat = food.Fat;
+            foodDTO.IsFavourite = food.IsFavourite;
 
             return foodDTO;
         }
