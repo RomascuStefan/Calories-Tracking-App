@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS "Foods" (
     "Protein" NUMERIC(10,2) NOT NULL CHECK ("Protein" >= 0),
     "Fat" NUMERIC(10,2) NOT NULL CHECK ("Fat" >= 0),
     "Carbs" NUMERIC(10,2) NOT NULL CHECK ("Carbs" >= 0),
+    "IsFavourite" BOOLEAN NOT NULL DEFAULT FALSE,
 
     CONSTRAINT "FK_Foods_Users"
         FOREIGN KEY ("UserId")
