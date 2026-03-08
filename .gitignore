@@ -13,4 +13,4 @@ obj/
 
 .env
 
-Db/data/
+Db/data*/
