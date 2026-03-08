@@ -63,6 +63,28 @@ namespace CaloriesAPI.Service
             return meals.Select(MealMapper.ToDTO).ToList();
         }
 
+        public async Task<MealDTO> PatchMealForUsername(string username, int mealId, List<CreateMealReq> items)
+        {
+            if (items == null || items.Count == 0)
+                throw new AppException("Body-ul pentru patch nu poate fi gol", 400);
+
+            foreach (var item in items)
+            {
+                if (item.Qnty < 0)
+                    throw new AppException("Cantitatea nu poate fi negativa", 400);
+            }
+
+            var patchedMeal = await _mealDAO.PatchMealForUsername(username, mealId, items);
+            return MealMapper.ToDTO(patchedMeal);
+        }
+
+
+        public async Task DeleteMealForUsername(string username, int mealId)
+        {
+            await _mealDAO.DeleteMealForUsername(username, mealId);
+        }
+
+
 
     }
 

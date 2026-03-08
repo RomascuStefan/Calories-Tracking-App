@@ -22,9 +22,7 @@ namespace CaloriesAPI.Controller
         [HttpPost]
         public async Task<IActionResult> CreateMeal([FromBody] List<CreateMealReq> mealReq)
         {
-            var username = User.Identity?.Name;
-            if (string.IsNullOrWhiteSpace(username))
-                throw new AppException("User neautentificat", 401);
+            var username = GetAuthenticatedUsername();
 
             var createdMeal = await _mealService.CreateMealForUsername(username, mealReq);
             return Ok(createdMeal);
@@ -33,15 +31,40 @@ namespace CaloriesAPI.Controller
         [HttpGet]
         public async Task<IActionResult> GetMeals([FromQuery] string? date)
         {
-            var username = User.Identity?.Name;
-            if (string.IsNullOrWhiteSpace(username))
-                throw new AppException("User neautentificat", 401);
+            var username = GetAuthenticatedUsername();
 
             var meals = await _mealService.GetMealsForUsername(username, date);
             return Ok(meals);
         }
 
+        [HttpPatch("{mealId:int}")]
+        public async Task<IActionResult> PatchMeal(int mealId, [FromBody] List<CreateMealReq> mealReq)
+        {
+            var username = GetAuthenticatedUsername();
+
+            var patchedMeal = await _mealService.PatchMealForUsername(username, mealId, mealReq);
+            return Ok(patchedMeal);
+        }
 
 
+        [HttpDelete("{mealId:int}")]
+        public async Task<IActionResult> DeleteMeal(int mealId)
+        {
+            var username = GetAuthenticatedUsername();
+
+            await _mealService.DeleteMealForUsername(username, mealId);
+            return NoContent();
+        }
+
+
+
+        private string GetAuthenticatedUsername()
+        {
+            var username = User.Identity?.Name;
+            if (string.IsNullOrWhiteSpace(username))
+                throw new AppException("User neautentificat", 401);
+
+            return username;
+        }
     }
 }

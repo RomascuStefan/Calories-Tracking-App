@@ -76,6 +76,91 @@ namespace CaloriesAPI.DAO
                 .ToListAsync();
         }
 
+        public async Task<Meal> PatchMealForUsername(string username, int mealId, List<CreateMealReq> items)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
+            if (user == null)
+                throw new AppException("Utilizator inexistent", 404);
+
+            var meal = await _context.Meals
+                .Include(m => m.MealItems)
+                .FirstOrDefaultAsync(m => m.Id == mealId && m.UserId == user.Id);
+
+            if (meal == null)
+                throw new AppException("Meal inexistent", 404);
+
+            var foodIdsToValidate = items
+                .Select(i => i.FoodId)
+                .Distinct()
+                .ToList();
+
+            if (foodIdsToValidate.Count > 0)
+            {
+                var foodsCount = await _context.Foods
+                    .Where(f => f.UserId == user.Id && foodIdsToValidate.Contains(f.Id))
+                    .CountAsync();
+
+                if (foodsCount != foodIdsToValidate.Count)
+                    throw new AppException("Unul sau mai multe alimente nu exista pentru utilizator", 400);
+            }
+
+            foreach (var item in items)
+            {
+                var existingMealItem = meal.MealItems.FirstOrDefault(mi => mi.FoodId == item.FoodId);
+
+                if (existingMealItem != null)
+                {
+                    if (item.Qnty == 0)
+                    {
+                        _context.MealItems.Remove(existingMealItem);
+                    }
+                    else
+                    {
+                        existingMealItem.QuantityGrams = item.Qnty;
+                    }
+                }
+                else
+                {
+                    if (item.Qnty != 0)
+                    {
+                        _context.MealItems.Add(new MealItem
+                        {
+                            MealId = meal.Id,
+                            FoodId = item.FoodId,
+                            QuantityGrams = item.Qnty
+                        });
+                    }
+                    else
+                    {
+                        throw new AppException("Nu poti adauga un aliment fara cantitate", 400);
+                    }
+                }
+            }
+
+            await _context.SaveChangesAsync();
+
+            return await _context.Meals
+                .Include(m => m.MealItems)
+                .ThenInclude(mi => mi.Food)
+                .FirstAsync(m => m.Id == meal.Id);
+        }
+
+
+        public async Task DeleteMealForUsername(string username, int mealId)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
+            if (user == null)
+                throw new AppException("Utilizator inexistent", 404);
+
+            var meal = await _context.Meals.FirstOrDefaultAsync(m => m.Id == mealId && m.UserId == user.Id);
+            if (meal == null)
+                throw new AppException("Meal inexistent", 404);
+
+            _context.Meals.Remove(meal);
+            await _context.SaveChangesAsync();
+        }
+
+
     }
 
 
