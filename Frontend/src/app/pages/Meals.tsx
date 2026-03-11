@@ -19,7 +19,7 @@ export function Meals() {
   const favoriteFoods = foods.filter((f) => f.isFavorite);
   const regularFoods = foods.filter((f) => !f.isFavorite);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (selectedItems.length === 0) {
@@ -34,9 +34,9 @@ export function Meals() {
     };
 
     if (editingMeal) {
-      updateMeal(editingMeal.id, mealData);
+      await updateMeal(editingMeal.id, mealData);;
     } else {
-      addMeal(mealData);
+      await addMeal(mealData);
     }
 
     resetForm();
@@ -58,9 +58,9 @@ export function Meals() {
     setIsDialogOpen(true);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: number) => {
     if (confirm('Are you sure you want to delete this meal?')) {
-      deleteMeal(id);
+      await deleteMeal(id);
     }
   };
 
@@ -71,7 +71,7 @@ export function Meals() {
     }
   };
 
-  const addFoodToMeal = (foodId: string) => {
+  const addFoodToMeal = (foodId: number) => {
     const existing = selectedItems.find((item) => item.foodId === foodId);
     if (existing) {
       alert('This food is already added');
@@ -80,7 +80,7 @@ export function Meals() {
     setSelectedItems([...selectedItems, { foodId, quantity: 100 }]);
   };
 
-  const updateItemQuantity = (foodId: string, quantity: number) => {
+  const updateItemQuantity = (foodId: number, quantity: number) => {
     setSelectedItems(
       selectedItems.map((item) =>
         item.foodId === foodId ? { ...item, quantity } : item
@@ -88,7 +88,7 @@ export function Meals() {
     );
   };
 
-  const removeItemFromMeal = (foodId: string) => {
+  const removeItemFromMeal = (foodId: number) => {
     setSelectedItems(selectedItems.filter((item) => item.foodId !== foodId));
   };
 
@@ -215,7 +215,7 @@ export function Meals() {
               {/* Food Selection */}
               <div className="space-y-4">
                 <Label>Add foods</Label>
-                
+
                 {/* Favorite Foods */}
                 {favoriteFoods.length > 0 && (
                   <div className="space-y-2">

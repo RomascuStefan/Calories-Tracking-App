@@ -19,9 +19,9 @@ export function Foods() {
     carbs: '',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     const foodData = {
       name: formData.name,
       calories: parseFloat(formData.calories),
@@ -32,9 +32,9 @@ export function Foods() {
     };
 
     if (editingFood) {
-      updateFood(editingFood.id, foodData);
+      await updateFood(editingFood.id, foodData);
     } else {
-      addFood(foodData);
+      await addFood(foodData);
     }
 
     resetForm();
@@ -64,9 +64,9 @@ export function Foods() {
     setIsDialogOpen(true);
   };
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: number) => {
     if (confirm('Are you sure you want to delete this food?')) {
-      deleteFood(id);
+       await deleteFood(id);
     }
   };
 
@@ -200,14 +200,13 @@ export function Foods() {
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8 -mt-1"
-                    onClick={() => toggleFavorite(food.id)}
+                    onClick={async () => toggleFavorite(food.id)}
                   >
                     <Star
-                      className={`w-5 h-5 ${
-                        food.isFavorite
-                          ? 'fill-yellow-400 text-yellow-400'
-                          : 'text-muted-foreground'
-                      }`}
+                      className={`w-5 h-5 ${food.isFavorite
+                        ? 'fill-yellow-400 text-yellow-400'
+                        : 'text-muted-foreground'
+                        }`}
                     />
                   </Button>
                 </div>

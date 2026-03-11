@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
+import { useData } from '../contexts/DataContext';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
@@ -15,28 +16,41 @@ export function Login() {
   const [signupPassword, setSignupPassword] = useState('');
   const [error, setError] = useState('');
   const { login, signup } = useAuth();
+  const { reloadData } = useData();
   const navigate = useNavigate();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    const success = await login(loginUsername, loginPassword);
-    if (success) {
-      navigate('/');
-    } else {
+    try {
+      const success = await login(loginUsername, loginPassword);
+      if (success) {
+        await reloadData();
+        navigate('/');
+        return;
+      }
       setError('Username and password are required');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Login failed');
     }
+
   };
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    const success = await signup(signupUsername, signupPassword);
-    if (success) {
-      navigate('/');
-    } else {
+    try {
+      const success = await signup(signupUsername, signupPassword);
+      if (success) {
+        await reloadData();
+        navigate('/');
+        return;
+      }
       setError('Username and password are required');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Sign up failed');
     }
+
   };
 
   return (

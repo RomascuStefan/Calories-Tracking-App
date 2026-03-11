@@ -1,7 +1,11 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
+import * as foodApi from '../api/foodApi';
+import * as mealApi from '../api/mealApi';
+import type { FoodResp } from '../api/contracts/response/FoodResp';
+import type { MealResp } from '../api/contracts/response/MealResp';
 
 export interface Food {
-  id: string;
+  id: number;
   name: string;
   calories: number;
   protein: number;
@@ -11,12 +15,12 @@ export interface Food {
 }
 
 export interface MealItem {
-  foodId: string;
+  foodId: number;
   quantity: number;
 }
 
 export interface Meal {
-  id: string;
+  id: number;
   name: string;
   items: MealItem[];
   date: string;
@@ -25,151 +29,150 @@ export interface Meal {
 interface DataContextType {
   foods: Food[];
   meals: Meal[];
-  addFood: (food: Omit<Food, 'id'>) => void;
-  updateFood: (id: string, food: Partial<Food>) => void;
-  deleteFood: (id: string) => void;
-  toggleFavorite: (id: string) => void;
-  addMeal: (meal: Omit<Meal, 'id'>) => void;
-  updateMeal: (id: string, meal: Partial<Meal>) => void;
-  deleteMeal: (id: string) => void;
+  addFood: (food: Omit<Food, 'id'>) => Promise<void>;
+  updateFood: (id: number, food: Partial<Food>) => Promise<void>;
+  deleteFood: (id: number) => Promise<void>;
+  toggleFavorite: (id: number) => Promise<void>;
+  addMeal: (meal: Omit<Meal, 'id'>) => Promise<void>;
+  updateMeal: (id: number, meal: Partial<Meal>) => Promise<void>;
+  deleteMeal: (id: number) => Promise<void>;
   getMealsByDateRange: (startDate: string, endDate: string) => Meal[];
+  reloadData: () => Promise<void>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
 
-// Mock data inițial
-const initialFoods: Food[] = [
-  {
-    id: '1',
-    name: 'Piept de pui',
-    calories: 165,
-    protein: 31,
-    fat: 3.6,
-    carbs: 0,
-    isFavorite: true,
-  },
-  {
-    id: '2',
-    name: 'Orez brun',
-    calories: 111,
-    protein: 2.6,
-    fat: 0.9,
-    carbs: 23,
-    isFavorite: true,
-  },
-  {
-    id: '3',
-    name: 'Broccoli',
-    calories: 55,
-    protein: 3.7,
-    fat: 0.6,
-    carbs: 11.2,
-    isFavorite: false,
-  },
-  {
-    id: '4',
-    name: 'Banană',
-    calories: 89,
-    protein: 1.1,
-    fat: 0.3,
-    carbs: 23,
-    isFavorite: false,
-  },
-];
+function mapFood(apiFood: FoodResp): Food {
+  return {
+    id: apiFood.id,
+    name: apiFood.name,
+    calories: apiFood.calories,
+    protein: apiFood.protein,
+    fat: apiFood.fat,
+    carbs: apiFood.carbs,
+    isFavorite: apiFood.isFavourite,
+  };
+}
 
-const initialMeals: Meal[] = [
-  {
-    id: '1',
-    name: 'Mic dejun',
-    items: [
-      { foodId: '4', quantity: 2 },
-    ],
-    date: '2026-03-10',
-  },
-  {
-    id: '2',
-    name: 'Prânz',
-    items: [
-      { foodId: '1', quantity: 200 },
-      { foodId: '2', quantity: 150 },
-      { foodId: '3', quantity: 100 },
-    ],
-    date: '2026-03-10',
-  },
-];
+function mapMeal(apiMeal: MealResp): Meal {
+  return {
+    id: apiMeal.id,
+    name: apiMeal.name,
+    date: apiMeal.createdAt.slice(0, 10),
+    items: apiMeal.items.map((item) => ({
+      foodId: item.foodId,
+      quantity: item.quantityGrams,
+    })),
+  };
+}
+
+function toCreateMealReq(meal: { items: MealItem[] }) {
+  return meal.items.map((item) => ({
+    foodId: item.foodId,
+    qnty: item.quantity,
+  }));
+}
 
 export function DataProvider({ children }: { children: ReactNode }) {
-  const [foods, setFoods] = useState<Food[]>(initialFoods);
-  const [meals, setMeals] = useState<Meal[]>(initialMeals);
+  const [foods, setFoods] = useState<Food[]>([]);
+  const [meals, setMeals] = useState<Meal[]>([]);
 
-  const addFood = (food: Omit<Food, 'id'>) => {
-    const newFood: Food = {
-      ...food,
-      id: Date.now().toString(),
-    };
-    setFoods((prev) => [...prev, newFood]);
+  const reloadData = async () => {
+    const [foodData, mealData] = await Promise.all([foodApi.getFoods(), mealApi.getMeals()]);
+    setFoods(foodData.map(mapFood));
+    setMeals(mealData.map(mapMeal));
   };
 
-  const updateFood = (id: string, updates: Partial<Food>) => {
-    setFoods((prev) =>
-      prev.map((food) => (food.id === id ? { ...food, ...updates } : food))
-    );
+  useEffect(() => {
+    if (localStorage.getItem('auth')) {
+      reloadData().catch(() => {
+        setFoods([]);
+        setMeals([]);
+      });
+    }
+  }, []);
+
+  const addFood = async (food: Omit<Food, 'id'>) => {
+    const created = await foodApi.addFood({
+      name: food.name,
+      calories: food.calories,
+      protein: food.protein,
+      fat: food.fat,
+      carbs: food.carbs,
+    });
+
+    setFoods((prev) => [...prev, mapFood(created)]);
   };
 
-  const deleteFood = (id: string) => {
+  const updateFood = async (id: number, updates: Partial<Food>) => {
+    const updated = await foodApi.patchFood(id, {
+      name: updates.name,
+      calories: updates.calories,
+      protein: updates.protein,
+      fat: updates.fat,
+      carbs: updates.carbs,
+    });
+
+    setFoods((prev) => prev.map((food) => (food.id === id ? mapFood(updated) : food)));
+  };
+
+  const deleteFood = async (id: number) => {
+    await foodApi.deleteFood(id);
     setFoods((prev) => prev.filter((food) => food.id !== id));
   };
 
-  const toggleFavorite = (id: string) => {
-    setFoods((prev) =>
-      prev.map((food) =>
-        food.id === id ? { ...food, isFavorite: !food.isFavorite } : food
-      )
-    );
+  const toggleFavorite = async (id: number) => {
+    const updated = await foodApi.toggleFoodFavourite(id);
+    setFoods((prev) => prev.map((food) => (food.id === id ? mapFood(updated) : food)));
   };
 
-  const addMeal = (meal: Omit<Meal, 'id'>) => {
-    const newMeal: Meal = {
-      ...meal,
-      id: Date.now().toString(),
+  const addMeal = async (meal: Omit<Meal, 'id'>) => {
+    const created = await mealApi.createMeal(toCreateMealReq(meal));
+    setMeals((prev) => [mapMeal(created), ...prev]);
+  };
+
+  const updateMeal = async (id: number, updates: Partial<Meal>) => {
+    const current = meals.find((meal) => meal.id === id);
+    if (!current) {
+      return;
+    }
+
+    const merged = {
+      ...current,
+      ...updates,
+      items: updates.items ?? current.items,
     };
-    setMeals((prev) => [...prev, newMeal]);
+
+    const updated = await mealApi.patchMeal(id, toCreateMealReq(merged));
+    setMeals((prev) => prev.map((meal) => (meal.id === id ? mapMeal(updated) : meal)));
   };
 
-  const updateMeal = (id: string, updates: Partial<Meal>) => {
-    setMeals((prev) =>
-      prev.map((meal) => (meal.id === id ? { ...meal, ...updates } : meal))
-    );
-  };
-
-  const deleteMeal = (id: string) => {
+  const deleteMeal = async (id: number) => {
+    await mealApi.deleteMeal(id);
     setMeals((prev) => prev.filter((meal) => meal.id !== id));
   };
 
   const getMealsByDateRange = (startDate: string, endDate: string) => {
-    return meals.filter(
-      (meal) => meal.date >= startDate && meal.date <= endDate
-    );
+    return meals.filter((meal) => meal.date >= startDate && meal.date <= endDate);
   };
-
-  return (
-    <DataContext.Provider
-      value={{
-        foods,
-        meals,
-        addFood,
-        updateFood,
-        deleteFood,
-        toggleFavorite,
-        addMeal,
-        updateMeal,
-        deleteMeal,
-        getMealsByDateRange,
-      }}
-    >
-      {children}
-    </DataContext.Provider>
+  const value = useMemo(
+    () => ({
+      foods,
+      meals,
+      addFood,
+      updateFood,
+      deleteFood,
+      toggleFavorite,
+      addMeal,
+      updateMeal,
+      deleteMeal,
+      getMealsByDateRange,
+      reloadData,
+    }),
+    [foods, meals],
   );
+
+  return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
 }
 
 export function useData() {
@@ -179,3 +182,4 @@ export function useData() {
   }
   return context;
 }
+
