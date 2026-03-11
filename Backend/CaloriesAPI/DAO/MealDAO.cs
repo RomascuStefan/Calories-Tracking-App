@@ -18,7 +18,7 @@ namespace CaloriesAPI.DAO
         }
 
 
-        public async Task<Meal> CreateMealForUsername(string username, List<CreateMealReq> items)
+        public async Task<Meal> CreateMealForUsername(string username, List<CreateMealReq> items, string? mealName)
         {
             var user = await GetUser(username);
 
@@ -33,9 +33,10 @@ namespace CaloriesAPI.DAO
             var meal = new Meal
             {
                 UserId = user.Id,
-                Name = $"Meal at {DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}",
+                Name = string.IsNullOrWhiteSpace(mealName) ? $"Meal at {DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}" : mealName,
                 CreatedAt = DateTime.UtcNow
             };
+
 
             _context.Meals.Add(meal);
             await _context.SaveChangesAsync();
@@ -76,7 +77,7 @@ namespace CaloriesAPI.DAO
                 .ToListAsync();
         }
 
-        public async Task<Meal> PatchMealForUsername(string username, int mealId, List<CreateMealReq> items)
+        public async Task<Meal> PatchMealForUsername(string username, int mealId, List<CreateMealReq> items, string? mealName)
         {
             var user = await GetUser(username);
 
@@ -86,6 +87,10 @@ namespace CaloriesAPI.DAO
 
             if (meal == null)
                 throw new AppException("Meal inexistent", 404);
+
+            if (!string.IsNullOrWhiteSpace(mealName))
+                meal.Name = mealName;
+
 
             var foodIdsToValidate = items
                 .Select(i => i.FoodId)

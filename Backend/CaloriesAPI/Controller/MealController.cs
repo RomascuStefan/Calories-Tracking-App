@@ -20,7 +20,7 @@ namespace CaloriesAPI.Controller
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateMeal([FromBody] List<CreateMealReq> mealReq)
+        public async Task<IActionResult> CreateMeal([FromBody] CreateMealReqBody mealReq)
         {
             var username = GetAuthenticatedUsername();
 
@@ -38,7 +38,7 @@ namespace CaloriesAPI.Controller
         }
 
         [HttpPatch("{mealId:int}")]
-        public async Task<IActionResult> PatchMeal(int mealId, [FromBody] List<CreateMealReq> mealReq)
+        public async Task<IActionResult> PatchMeal(int mealId, [FromBody] CreateMealReqBody mealReq)
         {
             var username = GetAuthenticatedUsername();
 

@@ -17,8 +17,10 @@ namespace CaloriesAPI.Service
             _mealDAO = mealDAO;
         }
 
-        public async Task<MealDTO> CreateMealForUsername(string username, List<CreateMealReq> items)
+        public async Task<MealDTO> CreateMealForUsername(string username, CreateMealReqBody request)
         {
+            var items = request.Items;
+
             if (items == null || items.Count == 0)
                 throw new AppException("Lista de alimente pentru meal nu poate sa fie goala", 400);
 
@@ -31,7 +33,9 @@ namespace CaloriesAPI.Service
                     throw new AppException("Cantitatea trebuie sa fie mai mare de 0", 400);
             }
 
-            var meal = await _mealDAO.CreateMealForUsername(username, items);
+            var mealName = request.Name?.Trim();
+
+            var meal = await _mealDAO.CreateMealForUsername(username, items, mealName);
             return MealMapper.ToDTO(meal);
         }
 
@@ -64,8 +68,10 @@ namespace CaloriesAPI.Service
             return meals.Select(MealMapper.ToDTO).ToList();
         }
 
-        public async Task<MealDTO> PatchMealForUsername(string username, int mealId, List<CreateMealReq> items)
+        public async Task<MealDTO> PatchMealForUsername(string username, int mealId, CreateMealReqBody request)
         {
+            var items = request.Items;
+
             if (items == null || items.Count == 0)
                 throw new AppException("Body-ul pentru patch nu poate fi gol", 400);
 
@@ -75,7 +81,9 @@ namespace CaloriesAPI.Service
                     throw new AppException("Cantitatea nu poate fi negativa", 400);
             }
 
-            var patchedMeal = await _mealDAO.PatchMealForUsername(username, mealId, items);
+            var mealName = request.Name?.Trim();
+
+            var patchedMeal = await _mealDAO.PatchMealForUsername(username, mealId, items, mealName);
             return MealMapper.ToDTO(patchedMeal);
         }
 
