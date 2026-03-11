@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { Button } from './ui/button';
@@ -8,6 +8,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
+  const navigate = useNavigate();
 
   if (!user) {
     return <div>{children}</div>;
@@ -46,7 +47,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <Sun className="w-5 h-5" />
               )}
             </Button>
-            <Button variant="ghost" size="icon" onClick={logout} aria-label="Logout">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => {
+                logout();
+                navigate('/login', { replace: true });
+              }}
+              aria-label="Logout"
+            >
+
               <LogOut className="w-5 h-5" />
             </Button>
           </div>
