@@ -24,3 +24,16 @@ services:
       - ./.env_backend
     ports:
       - "8080:8080"
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: calories-frontend
+    restart: unless-stopped
+    depends_on:
+      - track-calories
+    env_file:
+      - ./.env_frontend
+    ports:
+      - "5175:5175"
