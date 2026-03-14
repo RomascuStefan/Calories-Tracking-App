@@ -4,7 +4,7 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
 import { Star, Edit2, Trash2, Plus } from 'lucide-react';
 
 export function Foods() {
@@ -97,6 +97,9 @@ export function Foods() {
               <DialogTitle>
                 {editingFood ? 'Edit Food' : 'New Food'}
               </DialogTitle>
+              <DialogDescription>
+                Fill in the food details and save your changes.
+              </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">

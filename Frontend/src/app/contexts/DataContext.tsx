@@ -66,12 +66,16 @@ function mapMeal(apiMeal: MealResp): Meal {
   };
 }
 
-function toCreateMealReq(meal: { items: MealItem[] }) {
-  return meal.items.map((item) => ({
-    foodId: item.foodId,
-    qnty: item.quantity,
-  }));
+function toUpsertMealReq(meal: { name?: string; items: MealItem[] }) {
+  return {
+    name: meal.name,
+    items: meal.items.map((item) => ({
+      foodId: item.foodId,
+      qnty: item.quantity,
+    })),
+  };
 }
+
 
 export function DataProvider({ children }: { children: ReactNode }) {
   const [foods, setFoods] = useState<Food[]>([]);
@@ -127,9 +131,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
   };
 
   const addMeal = async (meal: Omit<Meal, 'id'>) => {
-    const created = await mealApi.createMeal(toCreateMealReq(meal));
+    const created = await mealApi.createMeal(toUpsertMealReq(meal));
     setMeals((prev) => [mapMeal(created), ...prev]);
   };
+
 
   const updateMeal = async (id: number, updates: Partial<Meal>) => {
     const current = meals.find((meal) => meal.id === id);
@@ -143,9 +148,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
       items: updates.items ?? current.items,
     };
 
-    const updated = await mealApi.patchMeal(id, toCreateMealReq(merged));
+    const updated = await mealApi.patchMeal(id, toUpsertMealReq(merged));
     setMeals((prev) => prev.map((meal) => (meal.id === id ? mapMeal(updated) : meal)));
   };
+
 
   const deleteMeal = async (id: number) => {
     await mealApi.deleteMeal(id);

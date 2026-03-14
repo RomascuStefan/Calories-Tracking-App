@@ -1,5 +1,5 @@
 import { apiFetch } from './httpClient';
-import type { CreateMealReq } from './contracts/request/CreateMealReq';
+import type { UpsertMealReq } from './contracts/request/UpsertMealReq';
 import type { MealResp } from './contracts/response/MealResp';
 import type { SummaryResp } from './contracts/response/SummaryResp';
 
@@ -8,19 +8,49 @@ export function getMeals(date?: string) {
   return apiFetch<MealResp[]>(`/Meal${suffix}`);
 }
 
-export function createMeal(req: CreateMealReq[]) {
-  return apiFetch<MealResp>('/Meal', {
-    method: 'POST',
-    body: JSON.stringify(req),
-  });
+function isBadRequest(error: unknown) {
+  return error instanceof Error && error.message.includes('Request failed with 400');
 }
 
-export function patchMeal(mealId: number, req: CreateMealReq[]) {
-  return apiFetch<MealResp>(`/Meal/${mealId}`, {
-    method: 'PATCH',
-    body: JSON.stringify(req),
-  });
+
+export async function createMeal(req: UpsertMealReq) {
+  try {
+    return await apiFetch<MealResp>('/Meal', {
+      method: 'POST',
+      body: JSON.stringify(req),
+    });
+  } catch (error) {
+    if (!isBadRequest(error)) {
+      throw error;
+    }
+
+    return apiFetch<MealResp>('/Meal', {
+      method: 'POST',
+      body: JSON.stringify(req.items),
+    });
+  }
 }
+
+export async function patchMeal(mealId: number, req: UpsertMealReq) {
+  try {
+    return await apiFetch<MealResp>(`/Meal/${mealId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(req),
+    });
+  } catch (error) {
+    if (!isBadRequest(error)) {
+      throw error;
+    }
+
+    return apiFetch<MealResp>(`/Meal/${mealId}`, {
+      method: 'PATCH',
+      body: JSON.stringify(req.items),
+    });
+  }
+}
+
+
+
 
 export function deleteMeal(mealId: number) {
   return apiFetch<void>(`/Meal/${mealId}`, {

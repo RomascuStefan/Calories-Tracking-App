@@ -21,10 +21,10 @@ namespace CaloriesAPI.Service
         {
             var items = request.Items;
 
-            if (items == null || items.Count == 0)
+            if(request.Items == null || request.Items.Count == 0)
                 throw new AppException("Lista de alimente pentru meal nu poate sa fie goala", 400);
 
-            foreach (var item in items)
+            foreach (var item in request.Items)
             {
                 if (item.FoodId <= 0)
                     throw new AppException("FoodId invalid", 400);
@@ -33,9 +33,11 @@ namespace CaloriesAPI.Service
                     throw new AppException("Cantitatea trebuie sa fie mai mare de 0", 400);
             }
 
-            var mealName = request.Name?.Trim();
+            if (request.Name != null && string.IsNullOrWhiteSpace(request.Name))
+                throw new AppException("Numele meal-ului nu poate fi gol", 400);
 
-            var meal = await _mealDAO.CreateMealForUsername(username, items, mealName);
+            var meal = await _mealDAO.CreateMealForUsername(username, request.Name, request.Items);
+
             return MealMapper.ToDTO(meal);
         }
 
@@ -72,18 +74,20 @@ namespace CaloriesAPI.Service
         {
             var items = request.Items;
 
-            if (items == null || items.Count == 0)
+            if (request.Items == null || request.Items.Count == 0)
                 throw new AppException("Body-ul pentru patch nu poate fi gol", 400);
 
-            foreach (var item in items)
+            foreach (var item in request.Items)
             {
                 if (item.Qnty < 0)
                     throw new AppException("Cantitatea nu poate fi negativa", 400);
             }
 
-            var mealName = request.Name?.Trim();
+            if (request.Name != null && string.IsNullOrWhiteSpace(request.Name))
+                throw new AppException("Numele meal-ului nu poate fi gol", 400);
 
-            var patchedMeal = await _mealDAO.PatchMealForUsername(username, mealId, items, mealName);
+            var patchedMeal = await _mealDAO.PatchMealForUsername(username, mealId, request.Name, request.Items);
+
             return MealMapper.ToDTO(patchedMeal);
         }
 
