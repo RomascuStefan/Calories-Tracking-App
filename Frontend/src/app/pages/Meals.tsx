@@ -27,8 +27,15 @@ export function Meals() {
       return;
     }
 
+    const normalizedMealName = mealName.trim();
+    if (!normalizedMealName) {
+      alert('Meal name is required');
+      return;
+    }
+
+
     const mealData = {
-      name: mealName,
+      name: normalizedMealName,
       date: mealDate,
       items: selectedItems,
     };

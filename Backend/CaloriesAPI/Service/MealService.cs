@@ -33,8 +33,9 @@ namespace CaloriesAPI.Service
                     throw new AppException("Cantitatea trebuie sa fie mai mare de 0", 400);
             }
 
-            if (request.Name != null && string.IsNullOrWhiteSpace(request.Name))
-                throw new AppException("Numele meal-ului nu poate fi gol", 400);
+            if (string.IsNullOrWhiteSpace(request.Name))
+                throw new AppException("Numele meal-ului este obligatoriu", 400);
+
 
             var meal = await _mealDAO.CreateMealForUsername(username, request.Name, request.Items);
 

@@ -30,10 +30,14 @@ namespace CaloriesAPI.DAO
             if (foods.Count != requestedFoodIds.Count)
                 throw new AppException("Unul sau mai multe alimente nu exista pentru utilizator", 400);
 
+            if (string.IsNullOrWhiteSpace(mealName))
+                throw new AppException("Numele meal-ului este obligatoriu", 400);
+
+
             var meal = new Meal
             {
                 UserId = user.Id,
-                Name = string.IsNullOrWhiteSpace(mealName) ? $"Meal at {DateTime.UtcNow:yyyy-MM-dd HH:mm:ss}" : mealName.Trim(),
+                Name = mealName.Trim(),
                 CreatedAt = DateTime.UtcNow
             };
 
